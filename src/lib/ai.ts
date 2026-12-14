@@ -53,7 +53,7 @@ export function buildContext(p: Pipeline, dealId?: string) {
   return { data: { today: new Date().toISOString().slice(0, 10), totals_usd: forecast(p.deals, p.scores), deals }, sources };
 }
 
-export const aiModel = () => process.env.GEMINI_MODEL || "gemini-3.5-flash";
+export const aiModel = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 export async function askGemini(question: string, data: unknown): Promise<Answer> {
   const key = process.env.GEMINI_API_KEY;
