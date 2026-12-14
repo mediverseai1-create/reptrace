@@ -120,8 +120,8 @@ try {
   const outsider = createClient(url, anon, { auth: { persistSession: false } });
   check("anonymous visitor cannot read deals", Boolean((await outsider.from("deals").select("id")).error));
 
-  const lead = await request("/api/leads", { method: "POST", body: JSON.stringify({ kind: "demo", email: leadEmail }) });
-  check("demo form stores a lead", lead.status === 200, lead.status);
+  const lead = await request("/api/leads", { method: "POST", body: JSON.stringify({ kind: "contact", email: leadEmail }) });
+  check("contact form stores a lead", lead.status === 200, lead.status);
 } catch (e) {
   check("script", false, e.stack);
 } finally {

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { createAdmin } from "@/lib/supabase/admin";
 
 const Body = z.object({
-  kind: z.enum(["demo", "contact", "newsletter", "careers", "events", "privacy", "pricing"]),
+  kind: z.enum(["contact", "newsletter", "careers", "events", "privacy", "pricing"]),
   email: z.email().max(200), name: z.string().max(120).default(""), message: z.string().max(4000).default(""),
 });
 const hits = new Map<string, { n: number; until: number }>();

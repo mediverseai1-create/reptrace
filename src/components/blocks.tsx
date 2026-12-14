@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LeadForm } from "./LeadForm";
 
 export function Faq({ items, title = "Common questions." }: { items: [string, string][]; title?: string }) {
   return (
@@ -12,21 +11,21 @@ export function Faq({ items, title = "Common questions." }: { items: [string, st
             <p className="pb-6 text-[15.5px] leading-relaxed text-muted">{a}</p>
           </details>
         ))}
-        <p className="mt-8 text-center text-[15px]">Still unsure? <Link href="/get-demo" className="font-medium text-accent underline">Book a demo</Link></p>
+        <p className="mt-8 text-center text-[15px]">Still unsure? <Link href="/about-us/contact-us" className="font-medium text-accent underline">Contact us</Link></p>
       </div>
     </section>
   );
 }
 
-export function Cta({ title = "Now try it on your own accounts.", body = "Book a walkthrough and arrive with the pipeline question that bothers you most. We will show the answer and the records it rests on." }: { title?: string; body?: string }) {
+export function Cta({ title = "Now try it on your own accounts.", body = "Create a free workspace, add your deals and ask the pipeline question that bothers you most. The answer arrives with the records it rests on." }: { title?: string; body?: string }) {
   return (
     <section className="wrap pb-6">
       <div className="dark-panel grid gap-10 rounded-3xl p-8 md:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div><span className="eyebrow !border-accent !bg-accent/40 !text-white">Next step</span><h2 className="h-display mt-5">{title}</h2></div>
         <div>
           <p className="mb-6 text-[18px] text-white/75">{body}</p>
-          <LeadForm kind="demo" dark />
-          <Link href="/resources/ai-pipeline-buying-guide" className="mt-5 inline-block border-b border-white text-[13.5px] font-medium">Or read the AI buying guide</Link>
+          <div><Link href="/signup" className="btn-primary !px-8 !py-3">Sign up</Link></div>
+          <Link href="/resources/ai-pipeline-buying-guide" className="mt-5 inline-block self-start border-b border-white text-[13.5px] font-medium">Or read the AI buying guide</Link>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export function LeadForm({ kind, cta = "Get a demo", extended = false, dark = false }: { kind: string; cta?: string; extended?: boolean; dark?: boolean }) {
+export function LeadForm({ kind, cta = "Send", extended = false, dark = false }: { kind: string; cta?: string; extended?: boolean; dark?: boolean }) {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
   async function submit(e: React.FormEvent<HTMLFormElement>) {

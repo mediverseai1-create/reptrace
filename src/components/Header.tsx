@@ -35,7 +35,7 @@ export function Header() {
         <div className="hidden items-center gap-1 whitespace-nowrap lg:flex xl:gap-3" onMouseEnter={() => setOpen(null)}>
           <Link href="/pricing" className="px-3 text-[14px] font-medium text-accent">Pricing</Link>
           <Link href="/login" className="px-3 text-[14px] font-medium">Sign In</Link>
-          <Link href="/get-demo" className="btn-primary !py-1.5">Book a demo</Link>
+          <Link href="/signup" className="btn-primary !py-1.5">Sign up</Link>
         </div>
         <button className="p-2 text-2xl lg:hidden" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? "✕" : "☰"}</button>
       </div>
@@ -80,7 +80,7 @@ export function Header() {
             <Link href="/ask-now" className="btn-outline">Guide me</Link>
             <Link href="/pricing" className="btn-outline">Pricing</Link>
             <Link href="/login" className="btn-outline">Sign In</Link>
-            <Link href="/get-demo" className="btn-primary">Book a demo</Link>
+            <Link href="/signup" className="btn-primary">Sign up</Link>
           </div>
         </nav>
       )}

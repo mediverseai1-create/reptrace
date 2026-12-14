@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { AskPanel, TypedQuestion, OutcomeTabs, RoleStack } from "@/components/home";
 import { Cta, Faq, FlowDiagram, ProblemCards, SectionHead } from "@/components/blocks";
-import { LeadForm } from "@/components/LeadForm";
 import { HOME_TABS, HOME_STEPS, HOME_ROLES, HOME_FAQ, PRINCIPLES } from "@/content/home";
 
 export default function Home() {
@@ -14,8 +13,8 @@ export default function Home() {
               <h1 className="h1">Nothing about the deal stays hidden.</h1>
               <p className="lead mt-6">The real story of an account lives in inboxes and calls, not in dropdown fields.</p>
               <p className="lead mt-6">RepTrace files every email, call and meeting under the right person, account and deal, then shows the proof behind each thing it tells you.</p>
-              <div className="mt-8"><LeadForm kind="demo" /></div>
-              <p className="mt-3 text-[13px] text-muted">Or <Link href="/signup" className="font-semibold text-accent underline">start free</Link>, no card needed.</p>
+              <Link href="/signup" className="btn-dark mt-8 !px-8 !py-3">Sign up</Link>
+              <p className="mt-3 text-[13px] text-muted">Free to start, no card needed.</p>
             </div>
             <AskPanel />
           </div>

@@ -11,8 +11,7 @@ export function PageHero({ eyebrow, h1, lead, children }: { eyebrow: string; h1:
         <p className="lead mx-auto mt-6 max-w-[720px]">{lead}</p>
         {children ?? (
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/get-demo" className="btn-primary !px-6 !py-3">Book a demo</Link>
-            <Link href="/signup" className="btn-outline !px-6 !py-3">Start free</Link>
+            <Link href="/signup" className="btn-primary !px-6 !py-3">Sign up</Link>
           </div>
         )}
       </div>

@@ -31,7 +31,7 @@ export default function Pricing() {
       </section>
 
       <section id="plans" className="wrap scroll-mt-16 py-20">
-        <SectionHead eyebrow="Plans" title="Three plans. Start free if you prefer." body="Billed monthly through Stripe. The plan is applied to your workspace once Stripe confirms payment." />
+        <SectionHead eyebrow="Plans" title="Three plans. Or sign up free first." body="Billed monthly through Stripe. The plan is applied to your workspace once Stripe confirms payment." />
         <div className="grid gap-5 md:grid-cols-3">
           {PAID.map((id) => {
             const p = PLANS[id];

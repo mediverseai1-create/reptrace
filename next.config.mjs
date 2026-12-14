@@ -2,6 +2,9 @@
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/get-demo", destination: "/signup", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

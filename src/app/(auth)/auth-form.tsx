@@ -8,7 +8,7 @@ import { Logo } from "@/components/Logo";
 export type Mode = "login" | "signup" | "forgot" | "reset";
 const COPY: Record<Mode, { title: string; cta: string }> = {
   login: { title: "Sign in", cta: "Sign in" },
-  signup: { title: "Create your workspace", cta: "Start free" },
+  signup: { title: "Create your workspace", cta: "Sign up" },
   forgot: { title: "Reset your password", cta: "Send reset link" },
   reset: { title: "Choose a new password", cta: "Save password" },
 };

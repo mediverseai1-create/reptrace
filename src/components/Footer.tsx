@@ -22,7 +22,7 @@ export function Footer() {
       </div>
       <div className="wrap mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
         <Logo />
-        <Link href="/get-demo" className="btn-dark">Start your trace</Link>
+        <Link href="/signup" className="btn-dark">Sign up</Link>
       </div>
       <div className="wrap flex flex-wrap gap-5 pb-8 text-[12.5px] text-faint">
         <span>© {new Date().getFullYear()} RepTrace</span>
