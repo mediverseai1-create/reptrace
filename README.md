@@ -8,6 +8,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Supabase, Gemini, Str
     cp .env.example .env.local   # fill in values
     npm run dev
 Checks: `npm run typecheck`, `npm test`, `npm run build`.
+Live check (needs `.env.local` and a build; creates and deletes a temporary user): `node --env-file=.env.local scripts/e2e.mjs`.
 
 ## 1. Supabase
 1. SQL Editor: run `supabase/migrations/0001_init.sql` and then `0002_grants.sql`, before anyone signs up.
