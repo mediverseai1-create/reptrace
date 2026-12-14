@@ -37,6 +37,8 @@ Needs a plan that includes Node.js web apps (Business web hosting or Cloud).
 4. Deploy, then connect the custom domain in hPanel (Domains), let it issue SSL, update
    `NEXT_PUBLIC_SITE_URL`, Supabase URLs and the Stripe endpoint, and redeploy.
 The app relies on server rendering, route handlers and `proxy.ts`; do not use static export.
+Hostinger's Linux is too old for Next's native compiler (needs glibc 2.30). Keep `--webpack` in the build script and
+the config as `next.config.mjs`; Next then uses its WebAssembly compiler. A "Failed to load swc" warning there is expected.
 
 ## Where form submissions go
 Demo, contact and newsletter forms are stored in the `leads` table. No email is sent; check it in Supabase.

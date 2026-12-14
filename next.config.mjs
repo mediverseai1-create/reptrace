@@ -1,6 +1,6 @@
-import type { NextConfig } from "next";
-
-const config: NextConfig = {
+// Plain JavaScript on purpose: Hostinger's Linux cannot load the native compiler needed to read a TypeScript config.
+/** @type {import('next').NextConfig} */
+const config = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: [
