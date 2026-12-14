@@ -53,12 +53,12 @@ export function buildContext(p: Pipeline, dealId?: string) {
   return { data: { today: new Date().toISOString().slice(0, 10), totals_usd: forecast(p.deals, p.scores), deals }, sources };
 }
 
-export const aiModel = () => process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export const aiModel = () => process.env.GEMINI_MODEL || "gemini-3.5-flash";
 
 export async function askGemini(question: string, data: unknown): Promise<Answer> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("AI is not configured");
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${aiModel()}:generateContent`, {
+  const request = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${aiModel()}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     signal: AbortSignal.timeout(45000),
@@ -68,6 +68,12 @@ export async function askGemini(question: string, data: unknown): Promise<Answer
       generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema },
     }),
   });
+  let res = await request();
+  // The provider returns 503 during demand spikes; a short wait usually clears it.
+  for (let attempt = 1; attempt <= 2 && res.status === 503; attempt++) {
+    await new Promise((r) => setTimeout(r, attempt * 2000));
+    res = await request();
+  }
   if (!res.ok) throw new Error(`AI provider returned ${res.status}`);
   const json = await res.json();
   return AnswerSchema.parse(JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text ?? ""));

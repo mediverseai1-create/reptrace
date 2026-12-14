@@ -10,7 +10,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Supabase, Gemini, Str
 Checks: `npm run typecheck`, `npm test`, `npm run build`.
 
 ## 1. Supabase
-1. SQL Editor: run `supabase/migrations/0001_init.sql` once, before anyone signs up.
+1. SQL Editor: run `supabase/migrations/0001_init.sql` and then `0002_grants.sql`, before anyone signs up.
 2. Authentication > URL configuration: set the Site URL to your domain and add `https://YOUR-DOMAIN/auth/callback` to Redirect URLs.
 3. Keep "Confirm email" switched on (team invitations rely on it).
 4. Configure custom SMTP before launch; the built-in mailer is heavily rate limited.

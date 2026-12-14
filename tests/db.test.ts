@@ -15,8 +15,7 @@ create table storage.buckets (id text primary key, name text, public boolean, fi
 create table storage.objects (bucket_id text, name text);
 create function storage.foldername(n text) returns text[] language sql as $$ select string_to_array(n, '/') $$;
 grant usage on schema public, auth to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+
 `;
 const A = "00000000-0000-0000-0000-00000000000a";
 const B = "00000000-0000-0000-0000-00000000000b";
@@ -24,7 +23,7 @@ const B = "00000000-0000-0000-0000-00000000000b";
 test("schema: tenancy, billing protection, limits and credits", async () => {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(stubs);
-  await db.exec(readFileSync("supabase/migrations/0001_init.sql", "utf8"));
+  for (const f of ["0001_init", "0002_grants"]) await db.exec(readFileSync(`supabase/migrations/${f}.sql`, "utf8"));
   await db.exec(`insert into auth.users values ('${A}','a@x.test','{"company":"A Co"}',now()), ('${B}','b@x.test','{}',now())`);
   const orgOf = async (u: string) => (await db.query<{ org_id: string }>(`select org_id from memberships where user_id='${u}'`)).rows[0].org_id;
   const [orgA, orgB] = [await orgOf(A), await orgOf(B)];
@@ -40,9 +39,9 @@ test("schema: tenancy, billing protection, limits and credits", async () => {
   await assert.rejects(as(B, `insert into accounts (org_id,name) values ('${orgA}','Intruder')`), /row-level security/);
   await assert.rejects(as(B, `insert into deals (org_id,account_id,name) values ('${orgB}','${acc}','x')`), /foreign key/, "no cross-tenant link");
   await assert.rejects(as(A, `update organizations set plan='scale' where id='${orgA}'`), /permission denied/, "users cannot grant themselves a plan");
-  await assert.rejects(as(A, `insert into ai_usage (org_id) values ('${orgA}')`), /row-level security/);
+  await assert.rejects(as(A, `insert into ai_usage (org_id) values ('${orgA}')`), /permission denied/);
   await assert.rejects(as(A, `select consume_ai_credit('${orgA}', 999)`), /permission denied/);
-  assert.equal((await as(A, "select * from leads")).rows.length, 0);
+  await assert.rejects(as(A, "select * from leads"), /permission denied/);
 
   for (let i = 1; i <= 5; i++) await as(A, `insert into deals (org_id,account_id,name) values ('${orgA}','${acc}','d${i}')`);
   await assert.rejects(as(A, `insert into deals (org_id,account_id,name) values ('${orgA}','${acc}','d6')`), /limit reached/);
