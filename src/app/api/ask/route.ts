@@ -12,14 +12,14 @@ const Body = z.object({ question: z.string().trim().min(3).max(500), dealId: z.u
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
 export async function POST(request: Request) {
-  if (!configured) return fail("The database is not configured.", 503);
+  if (!configured) return fail("Answers are temporarily unavailable.", 503);
   const db = await createClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) return fail("Sign in first.", 401);
   const body = Body.safeParse(await request.json().catch(() => null));
   if (!body.success) return fail("Ask a question of 3 to 500 characters.", 400);
   const admin = createAdmin();
-  if (!admin || !process.env.GEMINI_API_KEY) return fail("AI answers are not configured on this server yet.", 503);
+  if (!admin || !process.env.GEMINI_API_KEY) return fail("AI answers are temporarily unavailable.", 503);
 
   const { data: me } = await db.from("memberships").select("org_id").eq("user_id", user.id).single();
   const { data: org } = await db.from("organizations").select("*").eq("id", me?.org_id ?? "").single();

@@ -19,7 +19,7 @@ export default async function DealPage({ params }: { params: Promise<{ id: strin
   const today = new Date().toISOString().slice(0, 10);
   return (
     <>
-      <Link href="/app/deals" className="text-[13px] text-accent">← Deals</Link>
+      <Link href="/app/deals" className="text-[13px] text-accent">Back to deals</Link>
       <Title sub={`${p.accountName.get(d.account_id)} · ${usd(d.amount)} · ${d.stage}`} action={<Health s={s} />}>{d.name}</Title>
       <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-5">
@@ -35,7 +35,7 @@ export default async function DealPage({ params }: { params: Promise<{ id: strin
                 {a.body && <details><summary className="cursor-pointer text-[13px] text-accent">Show text</summary><p className="mt-1 whitespace-pre-wrap text-muted">{a.body.slice(0, 4000)}</p></details>}
               </article>
             ))}
-            {!activities.length && <p className="text-[14px] text-muted">Nothing captured yet.</p>}
+            {!activities.length && <p className="text-[14px] text-muted">No activity has been captured for this deal.</p>}
           </section>
         </div>
         <div className="space-y-5">

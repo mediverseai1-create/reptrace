@@ -57,7 +57,7 @@ export const aiModel = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
 
 export async function askGemini(question: string, data: unknown): Promise<Answer> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("AI is not configured");
+  if (!key) throw new Error("AI is unavailable");
   const request = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${aiModel()}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },

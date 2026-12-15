@@ -20,7 +20,7 @@ export default async function Contacts({ searchParams }: { searchParams: Promise
       {!list.length ? <Empty>No contacts.</Empty> : (
         <div className="overflow-x-auto rounded-xl border border-pale2 bg-white"><table className="w-full min-w-[600px] text-left text-[14px]">
           <thead className="bg-wash text-[12px] uppercase text-faint"><tr>{["Name", "Title", "Account", "Role", "Last engaged", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
-          <tbody>{list.map((c) => <tr key={c.id} className="border-t border-line"><td className="px-4 py-3 font-medium">{c.name}</td><td className="px-4 py-3">{c.title}</td><td className="px-4 py-3">{p.accountName.get(c.account_id)}</td><td className="px-4 py-3">{ROLE_LABEL[c.buying_role]}</td><td className="px-4 py-3">{p.activities.find((a) => a.contact_id === c.id)?.occurred_at.slice(0, 10) ?? "—"}</td><td className="px-4 py-3"><DeleteButton table="contacts" id={c.id} /></td></tr>)}</tbody>
+          <tbody>{list.map((c) => <tr key={c.id} className="border-t border-line"><td className="px-4 py-3 font-medium">{c.name}</td><td className="px-4 py-3">{c.title}</td><td className="px-4 py-3">{p.accountName.get(c.account_id)}</td><td className="px-4 py-3">{ROLE_LABEL[c.buying_role]}</td><td className="px-4 py-3">{p.activities.find((a) => a.contact_id === c.id)?.occurred_at.slice(0, 10) ?? "None"}</td><td className="px-4 py-3"><DeleteButton table="contacts" id={c.id} /></td></tr>)}</tbody>
         </table></div>
       )}
       {p.accounts.length > 0 && <details className="card mt-6"><summary className="cursor-pointer font-semibold">Add a contact</summary>

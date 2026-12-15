@@ -16,7 +16,7 @@ export function Demo({ initial }: { initial: string }) {
     <div className="mx-auto max-w-[760px]">
       <div className="card">
         <p className="mb-3 text-[13px] text-muted"><span className="chip mr-2">Sample workspace</span>Fictional companies. Live questions on your own data run inside the app.</p>
-        {SAMPLE.map((s) => <button key={s[0]} onClick={() => setQ(s[0])} className={`block w-full cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-[#eaf4f8] ${q === s[0] ? "bg-[#eaf4f8] text-accent" : ""}`}>{s[0]} →</button>)}
+        {SAMPLE.map((s) => <button key={s[0]} onClick={() => setQ(s[0])} className={`block w-full cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-[#eaf4f8] ${q === s[0] ? "bg-[#eaf4f8] text-accent" : ""}`}>{s[0]}</button>)}
       </div>
       {q && (
         <div className="card mt-4" aria-live="polite">

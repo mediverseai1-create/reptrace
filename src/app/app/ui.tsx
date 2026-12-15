@@ -23,7 +23,7 @@ export function ActionForm({ action, children, submit, className = "space-y-3" }
   return (
     <form action={run} className={className}>
       {children}
-      <button className="btn-primary" disabled={busy}>{busy ? "Working…" : submit}</button>
+      <button className="btn-primary" disabled={busy}>{busy ? "Please wait" : submit}</button>
       {state?.error && <p role="alert" className="text-[13.5px] text-risk">{state.error}</p>}
       {state?.ok && <p role="status" className="text-[13.5px] text-ok">{state.ok}</p>}
       {state?.key && <code className="block break-all rounded border border-line bg-wash p-3 text-[12.5px]">{state.key}</code>}
@@ -68,7 +68,7 @@ export function Ask({ dealId, suggestions }: { dealId?: string; suggestions: str
     <div className="space-y-3">
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="flex gap-2">
         <input className="field" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about your pipeline" aria-label="Question" maxLength={500} />
-        <button className="btn-primary" disabled={busy}>{busy ? "Reading…" : "Ask"}</button>
+        <button className="btn-primary" disabled={busy}>{busy ? "Analyzing" : "Ask"}</button>
       </form>
       <div className="flex flex-wrap gap-2">{suggestions.map((s) => <button key={s} onClick={() => ask(s)} className="chip cursor-pointer hover:border-accent">{s}</button>)}</div>
       {error && <p role="alert" className="text-[13.5px] text-risk">{error}</p>}

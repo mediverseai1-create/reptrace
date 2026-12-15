@@ -27,4 +27,3 @@ for (let i = 0; i < 22; i++) {
   w += `<path d="M-50 ${y}C200 ${y + 90} 350 ${y - 70} 600 ${y + 30}S1000 ${y + 110} 1260 ${y - 10}" fill="none" stroke="${i % 2 ? "#2f4f73" : "#0a101e"}" stroke-width="13" opacity=".55" filter="url(#b)"/>`;
 }
 fs.writeFileSync("public/art/waves.svg", w + "</svg>");
-fs.writeFileSync("public/art/logo.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2a303c"/><path d="M6 22l6-8 5 5 9-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`);

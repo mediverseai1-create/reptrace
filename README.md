@@ -41,7 +41,6 @@ Hostinger's Linux is too old for Next's native compiler (needs glibc 2.30). Keep
 the config as `next.config.mjs`; Next then uses its WebAssembly compiler. A "Failed to load swc" warning there is expected.
 
 ## Where form submissions go
-Contact, pricing and newsletter forms are stored in the `leads` table. No email is sent; check it in Supabase.
 
 ## Not built
 Mailbox, calendar and CRM OAuth sync, call recording, SSO, certifications. See `docs/AUDIT.md`.

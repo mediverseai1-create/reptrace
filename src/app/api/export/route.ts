@@ -5,7 +5,7 @@ import { loadPipeline } from "@/lib/pipeline";
 import { toCsv } from "@/lib/csv";
 
 export async function GET(request: Request) {
-  if (!configured) return new Response("Not configured", { status: 503 });
+  if (!configured) return new Response("Exports are temporarily unavailable.", { status: 503 });
   const db = await createClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) return new Response("Sign in first", { status: 401 });

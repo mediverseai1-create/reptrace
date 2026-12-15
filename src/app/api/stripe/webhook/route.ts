@@ -7,7 +7,7 @@ import { planForAmount } from "@/lib/plans";
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   const admin = createAdmin();
-  if (!secret || !admin) return NextResponse.json({ error: "Webhook not configured" }, { status: 503 });
+  if (!secret || !admin) return NextResponse.json({ error: "Webhook unavailable" }, { status: 503 });
   const payload = await request.text();
   if (!verifyStripeSignature(payload, request.headers.get("stripe-signature") ?? "", secret)) {
     return NextResponse.json({ error: "Bad signature" }, { status: 400 });

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Cta, Faq, SectionHead } from "@/components/blocks";
-import { LeadForm } from "@/components/LeadForm";
+import { Check } from "@/components/icons";
 import { PAID, PLANS } from "@/lib/plans";
 
 export const metadata = { title: "Pricing", description: "RepTrace plans at $47, $57 and $97 a month." };
 
 const ROWS: [string, ...string[]][] = [
   ["Open deals", "5", "50", "250", "2,000"], ["AI answers a month", "10", "150", "600", "2,500"], ["Users", "1", "3", "10", "50"],
-  ["Risk scoring and forecast", "✓", "✓", "✓", "✓"], ["CSV import", "✓", "✓", "✓", "✓"], ["CSV export", "—", "✓", "✓", "✓"], ["MCP access", "—", "—", "✓", "✓"],
+  ["Risk scoring and forecast", "Yes", "Yes", "Yes", "Yes"], ["CSV import", "Yes", "Yes", "Yes", "Yes"], ["CSV export", "No", "Yes", "Yes", "Yes"], ["MCP access", "No", "No", "Yes", "Yes"],
 ];
 
 export default function Pricing() {
@@ -18,20 +18,20 @@ export default function Pricing() {
           <div>
             <span className="eyebrow">Pricing</span>
             <h1 className="h-display mt-8 !text-[40px] md:!text-[52px]">Flat monthly plans, <span className="text-accent">not a meter running.</span></h1>
-            <p className="lead mt-8 max-w-[480px]">Choose by how many deals you watch and how often you ask. Every plan scores deals the same way.</p>
-            <a href="#plans" className="btn-primary mt-10 !px-5 !py-3">See the plans</a>
+            <p className="lead mt-8 max-w-[480px]">Choose by deal volume and AI capacity. Every plan runs the same scoring engine, so the numbers match at every size.</p>
+            <Link href="/signup" className="btn-primary mt-10 !px-8 !py-3">Sign up</Link>
           </div>
           <div className="card !p-8 shadow-lg">
-            <span className="eyebrow">Larger team?</span>
-            <h2 className="mt-3 text-[22px]">Tell us what you need</h2>
-            <p className="mb-5 mt-2 border-b border-line pb-5 text-[14.5px] text-muted">For more than 50 users or 2,000 open deals.</p>
-            <LeadForm kind="pricing" cta="Continue" />
+            <span className="eyebrow">Built for B2B teams</span>
+            <h2 className="mt-3 text-[22px]">Scale to 50 users and 2,000 open deals</h2>
+            <p className="mb-5 mt-2 text-[14.5px] text-muted">Every plan includes risk scoring, forecasting and cited AI answers. Start free and move up when pipeline volume demands it.</p>
+            <Link href="/signup" className="btn-primary w-full !py-3">Sign up</Link>
           </div>
         </div>
       </section>
 
       <section id="plans" className="wrap scroll-mt-16 py-20">
-        <SectionHead eyebrow="Plans" title="Three plans. Or sign up free first." body="Billed monthly through Stripe. The plan is applied to your workspace once Stripe confirms payment." />
+        <SectionHead eyebrow="Plans" title="Three plans, priced by deal volume." body="Billed monthly through Stripe. Your workspace upgrades the moment Stripe confirms payment." />
         <div className="grid gap-5 md:grid-cols-3">
           {PAID.map((id) => {
             const p = PLANS[id];
@@ -40,8 +40,8 @@ export default function Pricing() {
                 <div className="flex items-center justify-between"><h3 className="text-[23px]">{p.name}</h3>{id === "growth" && <span className="eyebrow">Suggested</span>}</div>
                 <p className="mt-2 text-[14.5px] text-muted">{p.blurb}</p>
                 <p className="mt-6 font-serif text-[52px] font-light leading-none">${p.price}<span className="font-sans text-[15px] text-muted"> / month</span></p>
-                <ul className="mb-8 mt-6 flex-1">{p.features.map((f) => <li key={f} className="border-t border-line py-2.5 text-[14.5px]"><span className="mr-2 text-accent">✓</span>{f}</li>)}</ul>
-                <Link href={`/app/billing?plan=${id}`} className={id === "growth" ? "btn-primary !py-3" : "btn-outline !py-3"}>Choose {p.name}</Link>
+                <ul className="mb-8 mt-6 flex-1">{p.features.map((f) => <li key={f} className="border-t border-line py-2.5 text-[14.5px]"><Check className="mr-2 inline align-[-2px] text-accent" />{f}</li>)}</ul>
+                <Link href={`/signup?next=${encodeURIComponent(`/app/billing?plan=${id}`)}`} className={id === "growth" ? "btn-primary !py-3" : "btn-outline !py-3"}>Sign up</Link>
               </div>
             );
           })}
@@ -55,7 +55,7 @@ export default function Pricing() {
       </section>
 
       <section className="wrap py-16">
-        <SectionHead eyebrow="How it works" title="Bring the signal. Ask for the answer." body="Three steps from first import to renewal." />
+        <SectionHead eyebrow="How it works" title="Load the signal. Let the AI decide where to look." body="Three steps from first import to renewal." />
         <div className="grid gap-5 md:grid-cols-3">
           {[["Capture", "Import deals, contacts and activity. Scoring is included and unmetered."], ["Ask", "Each new AI answer uses one from your monthly allowance. Repeats on unchanged data are free."], ["Resize", "Outgrow a plan and move up. Nothing is back-billed."]].map(([t, b]) => (
             <div key={t} className="card dots !pt-24"><h3 className="text-[23px]">{t}</h3><p className="mt-3 text-muted">{b}</p></div>
@@ -72,7 +72,7 @@ export default function Pricing() {
 
       <Faq title="Questions, answered." items={[
         ["How do I upgrade?", "Sign in, open Billing and choose a plan. You pay on Stripe using the same email."],
-        ["When does the plan switch on?", "When Stripe sends us a signed confirmation, usually within a minute. Returning to the site alone does not unlock it."],
+        ["When does the plan switch on?", "When Stripe sends us a signed confirmation, usually within a minute. Returning to the site alone does not activate it."],
         ["What counts as an AI answer?", "One new question answered for your workspace."],
         ["What happens at the limit?", "New AI answers or new deals pause until the next month or an upgrade. Your data stays readable."],
         ["Can I cancel?", "Yes. The workspace returns to free limits when the subscription ends."],

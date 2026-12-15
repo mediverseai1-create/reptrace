@@ -8,9 +8,9 @@ import { Logo } from "@/components/Logo";
 export type Mode = "login" | "signup" | "forgot" | "reset";
 const COPY: Record<Mode, { title: string; cta: string }> = {
   login: { title: "Sign in", cta: "Sign in" },
-  signup: { title: "Create your workspace", cta: "Sign up" },
-  forgot: { title: "Reset your password", cta: "Send reset link" },
-  reset: { title: "Choose a new password", cta: "Save password" },
+  signup: { title: "Create your RepTrace account", cta: "Sign up" },
+  forgot: { title: "Reset your password", cta: "Reset password" },
+  reset: { title: "Choose a new password", cta: "Reset password" },
 };
 
 export function AuthForm({ mode }: { mode: Mode }) {
@@ -42,7 +42,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <Link href="/" className="mb-8"><Logo /></Link>
       <div className="card w-full max-w-[420px] !p-8 shadow-lg">
         <h1 className="h2 !text-[30px]">{COPY[mode].title}</h1>
-        {!configured && <p role="alert" className="mt-4 rounded border border-[#b9808a] bg-[#f8eef0] p-3 text-[13.5px] text-risk">Accounts are unavailable: the Supabase environment variables are not set on this server.</p>}
+        {!configured && <p role="alert" className="mt-4 rounded border border-[#b9808a] bg-[#f8eef0] p-3 text-[13.5px] text-risk">Sign-in is temporarily unavailable. Please try again shortly.</p>}
         <form onSubmit={submit} className="mt-6 space-y-4">
           {mode === "signup" && <>
             <label className="block"><span className="label">Full name</span><input name="full_name" className="field" required maxLength={120} autoComplete="name" /></label>
@@ -52,7 +52,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           {mode !== "forgot" && <label className="block"><span className="label">{mode === "reset" ? "New password" : "Password"}</span><input name="password" type="password" className="field" required minLength={mode === "login" ? 1 : 8} autoComplete={mode === "login" ? "current-password" : "new-password"} /></label>}
           {error && <p role="alert" className="text-[13.5px] text-risk">{error}</p>}
           {notice && <p role="status" className="text-[13.5px] text-ok">{notice}</p>}
-          <button className="btn-primary w-full !py-2.5" disabled={busy || !configured}>{busy ? "Working…" : COPY[mode].cta}</button>
+          <button className="btn-primary w-full !py-2.5" disabled={busy || !configured}>{busy ? "Please wait" : COPY[mode].cta}</button>
         </form>
         <div className="mt-5 flex justify-between text-[13.5px] text-accent">
           {mode === "login" ? <><Link href="/forgot-password">Forgot password?</Link><Link href="/signup">Create account</Link></> : <Link href="/login">Back to sign in</Link>}

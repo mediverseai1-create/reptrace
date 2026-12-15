@@ -30,7 +30,7 @@ export function DealTable({ deals, scores, accountName }: { deals: Deal[]; score
         <tbody>{deals.map((d) => { const s = scores.get(d.id)!; return (
           <tr key={d.id} className="border-t border-line hover:bg-wash">
             <td className="px-4 py-3"><Link href={`/app/deals/${d.id}`} className="font-medium text-accent">{d.name}</Link><span className="block text-[12.5px] text-muted">{accountName.get(d.account_id)}</span></td>
-            <td className="px-4 py-3">{usd(d.amount)}</td><td className="px-4 py-3">{d.stage}</td><td className="px-4 py-3">{d.close_date ?? "—"}</td>
+            <td className="px-4 py-3">{usd(d.amount)}</td><td className="px-4 py-3">{d.stage}</td><td className="px-4 py-3">{d.close_date ?? "Not set"}</td>
             <td className="px-4 py-3"><Health s={s} /></td><td className="px-4 py-3 text-muted">{s.risks[0]?.label ?? "None"}</td>
           </tr>); })}</tbody>
       </table>

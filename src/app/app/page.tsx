@@ -10,7 +10,7 @@ export default async function Dashboard() {
   const p = await loadPipeline(db, org.id);
   if (!p.deals.length) return (
     <>
-      <Title sub="Nothing here yet.">Dashboard</Title>
+      <Title sub="Your pipeline appears here once deals are loaded.">Dashboard</Title>
       <Empty>
         <p className="text-[18px] text-ink">Add your first deals to see health scores and risks.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

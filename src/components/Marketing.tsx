@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PageData, Section } from "@/content/types";
+import { Check } from "./icons";
 import { Cta, Faq, FlowDiagram, ProblemCards, SectionHead } from "./blocks";
 
 export function PageHero({ eyebrow, h1, lead, children }: { eyebrow: string; h1: string; lead: string; children?: React.ReactNode }) {
@@ -42,7 +43,7 @@ function Block({ s }: { s: Section }) {
           {s.eyebrow && <span className="eyebrow">{s.eyebrow}</span>}
           <h2 className="h2 mt-5">{s.title}</h2>
           <p className="lead mt-5">{s.body}</p>
-          <ul className="mt-6">{s.points.map((p) => <li key={p} className="border-t border-line py-3 text-[15.5px]"><span className="mr-3 text-accent">✓</span>{p}</li>)}</ul>
+          <ul className="mt-6">{s.points.map((p) => <li key={p} className="border-t border-line py-3 text-[15.5px]"><Check className="mr-3 inline align-[-2px] text-accent" />{p}</li>)}</ul>
         </div>
         {s.visual === "flow" ? <FlowDiagram /> : s.visual === "answer" ? <AnswerMock ask={s.ask!} answer={s.answer!} /> : <div className="waves h-[380px] rounded-3xl" role="presentation" />}
       </div>
@@ -89,7 +90,7 @@ export function Related({ items, title = "See what else RepTrace can do." }: { i
     <section className="wrap py-16">
       <SectionHead title={title} />
       <div className="grid gap-5 md:grid-cols-3">
-        {items.map((r) => <Link key={r.href} href={r.href} className="card hover:border-accent"><h3 className="text-[19px]">{r.label} →</h3><p className="mt-2 text-[14.5px] text-muted">{r.desc}</p></Link>)}
+        {items.map((r) => <Link key={r.href} href={r.href} className="card hover:border-accent"><h3 className="text-[19px]">{r.label}</h3><p className="mt-2 text-[14.5px] text-muted">{r.desc}</p></Link>)}
       </div>
     </section>
   );

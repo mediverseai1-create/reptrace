@@ -47,7 +47,6 @@ async function submit(path, match, fields = {}) {
 }
 
 let userId, orgId;
-const leadEmail = `lead-${Date.now()}@example.com`;
 const eventId = `evt_e2e_${Date.now()}`;
 try {
   for (let i = 0; i < 60; i++) { if (await fetch(BASE).then((r) => r.ok, () => false)) break; await new Promise((r) => setTimeout(r, 500)); }
@@ -119,9 +118,6 @@ try {
   check("signed-in user cannot change own plan", Boolean(direct.error));
   const outsider = createClient(url, anon, { auth: { persistSession: false } });
   check("anonymous visitor cannot read deals", Boolean((await outsider.from("deals").select("id")).error));
-
-  const lead = await request("/api/leads", { method: "POST", body: JSON.stringify({ kind: "contact", email: leadEmail }) });
-  check("contact form stores a lead", lead.status === 200, lead.status);
 } catch (e) {
   check("script", false, e.stack);
 } finally {
@@ -130,7 +126,6 @@ try {
     if (files.length) await admin.storage.from("uploads").remove(files.map((f) => `${orgId}/${f.name}`));
     await admin.from("organizations").delete().eq("id", orgId);
   }
-  await admin.from("leads").delete().eq("email", leadEmail);
   await admin.from("stripe_events").delete().eq("id", eventId);
   if (userId) await admin.auth.admin.deleteUser(userId);
   const left = (await admin.auth.admin.listUsers()).data.users.filter((u) => u.email === email).length;

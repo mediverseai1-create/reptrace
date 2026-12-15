@@ -17,7 +17,7 @@ export default function Page() {
           <div className="grid gap-5 md:grid-cols-3">{g.items.map(([t, b]) => <div key={t} className="card"><h3 className="text-[20px]">{t}</h3><p className="mt-3 text-muted">{b}</p></div>)}</div>
         </section>
       ))}
-      <p className="text-center"><Link href="/resources/twenty-minute-pipeline-review" className="btn-outline">Go deeper: the twenty-minute review</Link></p>
+      <p className="text-center"><Link href="/resources/twenty-minute-pipeline-review" className="font-medium text-accent underline">Continue with the twenty-minute pipeline review</Link></p>
       <Faq items={[["What is a good health score?", "In RepTrace, 70 and above is healthy, 45 to 69 is watch and below 45 is at risk."], ["How often should we inspect?", "Weekly for late-stage deals."], ["Can a healthy deal still slip?", "Yes. A score reflects recorded signals, not the future."]]} />
       <Cta />
     </>

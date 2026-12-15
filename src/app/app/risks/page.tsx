@@ -24,7 +24,7 @@ export default async function Risks({ searchParams }: { searchParams: Promise<{ 
         {list.map((d) => { const s = p.scores.get(d.id)!; return (
           <Link key={d.id} href={`/app/deals/${d.id}`} className="card block !p-4 hover:border-accent">
             <div className="flex flex-wrap items-center justify-between gap-2"><p><b>{p.accountName.get(d.account_id)}</b> · {d.name} · {usd(d.amount)}</p><Health s={s} /></div>
-            <ul className="mt-2 text-[13.5px] text-muted">{s.risks.map((r) => <li key={r.code}>⚠ {r.detail}</li>)}</ul>
+            <ul className="mt-2 text-[13.5px] text-muted">{s.risks.map((r) => <li key={r.code}>{r.detail}</li>)}</ul>
           </Link>); })}
       </div>
     </>

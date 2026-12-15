@@ -7,7 +7,7 @@ export const metadata = { title: "Product news" };
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Product news" h1="What has shipped." lead="Releases, described plainly, including what is not there yet."><span /></PageHero>
+      <PageHero eyebrow="Product news" h1="What has shipped." lead="Releases and the capabilities they add, with the limits stated."><span /></PageHero>
       <section className="wrap grid gap-5 py-16 md:grid-cols-3">
         {ARTICLES.filter((a) => a.type === "News").map((a) => (
           <Link key={a.slug} href={`/resources/${a.slug}`} className="card !p-0 overflow-hidden hover:border-accent">

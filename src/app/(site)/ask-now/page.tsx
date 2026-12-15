@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/Marketing";
 import { Cta } from "@/components/blocks";
 import { Demo } from "./demo";
-export const metadata = { title: "Ask Trace" };
+export const metadata = { title: "Ask RepTrace" };
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").slice(0, 300);
   return (

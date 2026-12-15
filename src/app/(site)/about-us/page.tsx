@@ -1,6 +1,5 @@
 import { PageHero } from "@/components/Marketing";
 import { Cta, Faq, SectionHead } from "@/components/blocks";
-import { LeadForm } from "@/components/LeadForm";
 export const metadata = { title: "About" };
 
 const groups: { title: string; items: [string, string][] }[] = [
@@ -43,7 +42,7 @@ const groups: { title: string; items: [string, string][] }[] = [
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="About" h1="Every pipeline review has one moment where nobody actually knows." lead="Someone asks why a deal moved, and the room offers theories. RepTrace exists to replace that moment with a record.">
+      <PageHero eyebrow="About" h1="Every pipeline review has one moment where nobody actually knows." lead="Someone asks why a deal moved, and the room offers theories. RepTrace exists to replace that moment with an AI-verified record.">
         <span />
       </PageHero>
       {groups.map((g) => (

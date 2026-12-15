@@ -14,7 +14,7 @@ const TOOLS = [
 
 export async function POST(request: Request) {
   const admin = createAdmin();
-  if (!admin) return NextResponse.json({ error: "Not configured" }, { status: 503 });
+  if (!admin) return NextResponse.json({ error: "The MCP endpoint is temporarily unavailable." }, { status: 503 });
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   const hash = createHash("sha256").update(token).digest("hex");
   const { data: apiKey } = await admin.from("api_keys").select("id, org_id").eq("key_hash", hash).maybeSingle();

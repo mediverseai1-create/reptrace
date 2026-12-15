@@ -1,6 +1,7 @@
 import { getWorkspace } from "@/lib/workspace";
 import { PAID, PLANS } from "@/lib/plans";
 import { Stat, Title } from "../parts";
+import { Check } from "@/components/icons";
 
 export default async function Billing({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
   const { plan: wanted } = await searchParams;
@@ -29,7 +30,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
             <section key={id} className={`card flex flex-col ${wanted === id ? "!border-accent shadow-lg" : ""}`}>
               <h2 className="text-[21px] font-semibold">{p.name}</h2>
               <p className="text-[30px] font-semibold">${p.price}<span className="text-[14px] font-normal text-muted"> / month</span></p>
-              <ul className="my-4 flex-1 text-[14px]">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
+              <ul className="my-4 flex-1 text-[14px]">{p.features.map((f) => <li key={f} className="flex gap-2 py-0.5"><Check className="mt-1 shrink-0 text-accent" />{f}</li>)}</ul>
               {current ? <span className="btn border-line text-muted">Current plan</span>
                 : me.role !== "owner" ? <span className="text-[13px] text-muted">Ask the workspace owner to upgrade.</span>
                 : <a href={href} target="_blank" rel="noopener noreferrer" className="btn-primary">Upgrade to {p.name}</a>}

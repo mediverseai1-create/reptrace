@@ -123,6 +123,7 @@ Arvale Health (sample),Annual renewal,tom@arvale.example,call,inbound,${day(-3)}
 Arvale Health (sample),Annual renewal,mina@arvale.example,email,inbound,${day(-2)},Security review complete,No further questions from IT.
 Brightmoor Labs (sample),Pilot to rollout,lee@brightmoor.example,meeting,inbound,${day(-18)},Pilot results,Positive results. Rollout depends on a revised quote.`);
   revalidatePath("/app", "layout");
+  redirect("/app");
 }
 
 export async function updateWorkspace(_: State, form: FormData): Promise<State> {
